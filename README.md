@@ -23,12 +23,14 @@ The Doomsday Radio organization is a collection of interconnected projects:
 
 ### Services
 
-- [svc-news666](https://github.com/doomsdayradio/svc-news666) - Python - Generate news from now until June 2066
-- [svc-wetter](https://github.com/doomsdayradio/svc-wetter) - Python
-- [svc-werbung](https://github.com/doomsdayradio/svc-werbung) - Python
-- [svc-codechallenge](https://github.com/doomsdayradio/svc-codechallenge) - Python
-- [svc-bandhelper](https://github.com/doomsdayradio/svc-bandhelper) - Python - Helper scripts for band concepts
-- [svc-design](https://github.com/doomsdayradio/svc-design) - CSS - Doomsday Radio CD design
+- [svc-news666](https://github.com/doomsdayradio/svc-news666) - News from 2026, reconstructed from the perspective of 2222
+- [svc-wetter](https://github.com/doomsdayradio/svc-wetter) - Weather data, audio and static reports
+- [svc-werbung](https://github.com/doomsdayradio/svc-werbung) - Spotnik advertising pipeline
+- [svc-codechallenge](https://github.com/doomsdayradio/svc-codechallenge) - Daily Morse challenge generation and publishing
+- [svc-unofuture](https://github.com/doomsdayradio/svc-unofuture) - Uno Future audio production
+- [svc-weltuntergangsgeschichten](https://github.com/doomsdayradio/svc-weltuntergangsgeschichten) - Apocalyptic story recordings
+- [svc-bandhelper](https://github.com/doomsdayradio/svc-bandhelper) - Band concepts and media helpers
+- [svc-design](https://github.com/doomsdayradio/svc-design) - Shared design system
 
 ### Web and Frontend
 
