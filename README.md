@@ -1,147 +1,60 @@
-# Doomsday Radio 📻
-**Doomsday Github Dashboard**
+# Doomsday Radio
 
-A unique multimedia project featuring an interactive narrative universe, interactive games, radio production tools, and web services set in a dystopian future.
+A multimedia project centered around an interactive narrative universe, interactive games, radio production tools, and web services set in a dystopian future.
 
----
+## Organization Overview
 
-## 📊 Organization Overview
+The Doomsday Radio organization is a collection of interconnected projects:
 
-The Doomsday Radio organization is a comprehensive ecosystem of interconnected projects including:
-- **Narrative & Lore**: Story foundation and world-building
-- **Interactive Games**: Browser-based and interactive experiences
-- **Radio Services**: News generation, weather, advertising, and production tools
-- **Web Platforms**: Archive and official site
-- **Infrastructure**: Streaming and orchestration systems
+- Narrative and lore that forms the foundation of the universe
+- Interactive games and browser-based experiences
+- Radio services for news generation, weather, and advertising
+- Web platforms for the archive and main site
+- Production and infrastructure systems for streaming and orchestration
 
----
+## Repositories
 
-## 📂 Project Repository Map
+### Games
 
-### 🎮 **Games & Interactive Experiences**
-| Repository | Language | Description |
-|---|---|---|
-| [**game-signaldecoder**](https://github.com/doomsdayradio/game-signaldecoder) | Python | Signal decoding game |
-| [**game-unofuture**](https://github.com/doomsdayradio/game-unofuture) | Python | Uno-variant future game |
-| [**game-stackbeam**](https://github.com/doomsdayradio/game-stackbeam) | HTML | Stack-based beam puzzle game |
-| [**game-stacknoise**](https://github.com/doomsdayradio/game-stacknoise) | JavaScript | Stack noise challenge game |
+- [game-signaldecoder](https://github.com/doomsdayradio/game-signaldecoder) - Python
+- [game-unofuture](https://github.com/doomsdayradio/game-unofuture) - Python
+- [game-stackbeam](https://github.com/doomsdayradio/game-stackbeam) - HTML
+- [game-stacknoise](https://github.com/doomsdayradio/game-stacknoise) - JavaScript
 
-### 📡 **Radio Services** (Backend)
-| Repository | Language | Description |
-|---|---|---|
-| [**svc-news666**](https://github.com/doomsdayradio/svc-news666) | Python | Generate news from now until June 2066 |
-| [**svc-wetter**](https://github.com/doomsdayradio/svc-wetter) | Python | Weather service |
-| [**svc-werbung**](https://github.com/doomsdayradio/svc-werbung) | Python | Advertising service |
-| [**svc-codechallenge**](https://github.com/doomsdayradio/svc-codechallenge) | Python | Code challenge service |
-| [**svc-bandhelper**](https://github.com/doomsdayradio/svc-bandhelper) | Python | Helper scripts for band concepts |
-| [**svc-design**](https://github.com/doomsdayradio/svc-design) | CSS | Doomsday Radio CD design |
+### Services
 
-### 🌍 **Web & Frontend**
-| Repository | Language | Description |
-|---|---|---|
-| [**site**](https://github.com/doomsdayradio/site) | JavaScript | Official Doomsday Radio website |
-| [**archiv**](https://github.com/doomsdayradio/archiv) | JavaScript | Archive of content and media |
+- [svc-news666](https://github.com/doomsdayradio/svc-news666) - Python - Generate news from now until June 2066
+- [svc-wetter](https://github.com/doomsdayradio/svc-wetter) - Python
+- [svc-werbung](https://github.com/doomsdayradio/svc-werbung) - Python
+- [svc-codechallenge](https://github.com/doomsdayradio/svc-codechallenge) - Python
+- [svc-bandhelper](https://github.com/doomsdayradio/svc-bandhelper) - Python - Helper scripts for band concepts
+- [svc-design](https://github.com/doomsdayradio/svc-design) - CSS - Doomsday Radio CD design
 
-### 📚 **Story & Content**
-| Repository | Language | Description |
-|---|---|---|
-| [**lore**](https://github.com/doomsdayradio/lore) | Python | The doomsday story and source of all things in doomsday radio |
-| [**lore-judge**](https://github.com/doomsdayradio/lore-judge) | Various | Evaluation system for lore compliance |
-| [**notes**](https://github.com/doomsdayradio/notes) | Markdown | Project notes and documentation |
+### Web and Frontend
 
-### 🛠️ **Production & Infrastructure**
-| Repository | Language | Description |
-|---|---|---|
-| [**radio-production**](https://github.com/doomsdayradio/radio-production) | Python | Radio production toolkit |
-| [**radio-orchestrator**](https://github.com/doomsdayradio/radio-orchestrator) | Various | Orchestration system for radio services |
-| [**vm-doomsday-stream**](https://github.com/doomsdayradio/vm-doomsday-stream) | Shell | Virtual machine setup for streaming |
+- [site](https://github.com/doomsdayradio/site) - JavaScript
+- [archiv](https://github.com/doomsdayradio/archiv) - JavaScript
 
----
+### Story and Content
 
-## 🏗️ Architecture Overview
+- [lore](https://github.com/doomsdayradio/lore) - Python - The doomsday story and source of all things in doomsday radio
+- [lore-judge](https://github.com/doomsdayradio/lore-judge) - Evaluation system for lore compliance
+- [notes](https://github.com/doomsdayradio/notes) - Project notes and documentation
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    DOOMSDAY RADIO UNIVERSE                   │
-├─────────────────────────────────────────────────────────────┤
-│                                                               │
-│  ┌─────────────────┐  ┌──────────────────┐  ┌────────────┐  │
-│  │ LORE & CONTENT  │  │   GAMES & UX     │  │   WEB      │  │
-│  │                 │  │                  │  │            │  │
-│  │ • lore          │  │ • game-*         │  │ • site     │  │
-│  │ • lore-judge    │  │ • archiv         │  │ • archiv   │  │
-│  │ • notes         │  │                  │  │            │  │
-│  └────────┬────────┘  └─────────┬────────┘  └─────┬──────┘  │
-│           │                     │                  │          │
-│           └─────────────────────┼──────────────────┘          │
-│                                 │                             │
-│                    ┌────────────▼─────────────┐               │
-│                    │   RADIO SERVICES (svc-*) │               │
-│                    │                          │               │
-│                    │ • news666                │               │
-│                    │ • wetter                 │               │
-│                    │ • werbung                │               │
-│                    │ • codechallenge          │               │
-│                    │ • bandhelper             │               │
-│                    │ • design                 │               │
-│                    └────────────┬─────────────┘               │
-│                                 │                             │
-│                    ┌────────────▼─────────────┐               │
-│                    │  INFRASTRUCTURE & OPS    │               │
-│                    │                          │               │
-│                    │ • radio-production       │               │
-│                    │ • radio-orchestrator     │               │
-│                    │ • vm-doomsday-stream     │               │
-│                    └──────────────────────────┘               │
-│                                                               │
-└─────────────────────────────────────────────────────────────┘
-```
+### Production and Infrastructure
 
----
+- [radio-production](https://github.com/doomsdayradio/radio-production) - Python
+- [radio-orchestrator](https://github.com/doomsdayradio/radio-orchestrator) - Orchestration system for radio services
+- [vm-doomsday-stream](https://github.com/doomsdayradio/vm-doomsday-stream) - Shell
 
-## 🎯 Quick Start
+## Getting Started
 
-1. **Explore the Lore**: Start with [**lore**](https://github.com/doomsdayradio/lore) to understand the Doomsday Radio universe
-2. **Play the Games**: Try interactive games in the [**game-***](https://github.com/doomsdayradio?q=game-) repositories
-3. **Visit the Site**: Check out the [**site**](https://github.com/doomsdayradio/site) for the main web presence
-4. **Deploy Services**: Use [**radio-orchestrator**](https://github.com/doomsdayradio/radio-orchestrator) to run the full ecosystem
+Start with the [lore](https://github.com/doomsdayradio/lore) repository to understand the Doomsday Radio universe. Check the [site](https://github.com/doomsdayradio/site) for the main web presence and the individual game repositories for interactive experiences.
 
----
+## Technologies
 
-## 📊 Repository Statistics
+The organization primarily uses Python for backend services, JavaScript for web frontends, and shell scripting for infrastructure. Documentation is maintained in Markdown across the [notes](https://github.com/doomsdayradio/notes) repository.
 
-| Category | Count | Primary Language |
-|---|---|---|
-| **Games** | 4 | Python, HTML, JavaScript |
-| **Radio Services** | 6 | Python |
-| **Web & Frontend** | 2 | JavaScript |
-| **Story & Content** | 3 | Python, Markdown |
-| **Infrastructure** | 3 | Python, Shell |
-| **Dashboard** | 1 | - |
-| **Total Repositories** | 19 | — |
+## Contributing
 
----
-
-## 🔗 Key Technologies
-
-- **Backend**: Python (primary language across services)
-- **Frontend**: JavaScript, HTML, CSS
-- **Infrastructure**: Shell scripting, Docker/VM technologies
-- **Data**: Markdown documentation and Python-based systems
-
----
-
-## 📝 Contributing
-
-Each repository maintains its own documentation and contribution guidelines. Visit individual projects to learn about their specific workflows and how to contribute.
-
----
-
-## 📬 Project Structure
-
-The `.github` repository serves as the central hub for organization-wide configuration, documentation, and this dashboard. Check [**notes**](https://github.com/doomsdayradio/notes) for additional project documentation and planning.
-
----
-
-*Last Updated: 2026-09-15*
-*Dashboard Version: 1.0*
+Each repository maintains its own documentation and contribution guidelines. Visit individual projects to learn about their specific workflows.
