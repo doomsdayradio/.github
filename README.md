@@ -14,6 +14,20 @@ The Doomsday Radio organization is a collection of interconnected projects:
 
 ## Repositories
 
+Alle repos downloaden mit gh:
+
+Windows:
+
+```ps1
+gh repo list doomsdayradio --limit 1000 --json name -q ".[].name" | ForEach-Object { gh repo clone "doomsdayradio/$_" }
+```
+
+Linux:
+
+```sh
+gh repo list doomsdayradio --limit 1000 --json name -q '.[].name' | xargs -n 1 -I {} gh repo clone doomsdayradio/{}
+```
+
 ### Games
 
 - [game-signaldecoder](https://github.com/doomsdayradio/game-signaldecoder) - Python
