@@ -1,0 +1,87 @@
+name: Publish to Bunny S3 (reusable)
+
+on:
+  workflow_call:
+    inputs:
+      prefix:
+        description: "URL path prefix under doomsday.radio (e.g. map, wetter, firetage)"
+        required: true
+        type: string
+      source-dir:
+        description: "Directory to publish"
+        required: false
+        type: string
+        default: site
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BUNNY_STORAGE_ENDPOINT: ${{ vars.BUNNY_STORAGE_ENDPOINT }}
+      BUNNY_STORAGE_ZONE: ${{ vars.BUNNY_STORAGE_ZONE }}
+      BUNNY_STORAGE_PASSWORD: ${{ secrets.BUNNY_STORAGE_PASSWORD }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Validate required Bunny configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -d "${{ inputs.source-dir }}"
+          for name in BUNNY_STORAGE_ENDPOINT BUNNY_STORAGE_ZONE BUNNY_STORAGE_PASSWORD; do
+            if [ -z "${!name:-}" ]; then
+              echo "Missing GitHub org variable/secret or repo secret: ${name}" >&2
+              echo "Set BUNNY_STORAGE_ENDPOINT/BUNNY_STORAGE_ZONE as org variables," >&2
+              echo "BUNNY_STORAGE_PASSWORD as repo or org secret." >&2
+              exit 1
+            fi
+          done
+
+      - name: Publish to Bunny S3
+        shell: bash
+        run: |
+          set -euo pipefail
+          endpoint="${BUNNY_STORAGE_ENDPOINT%/}"
+          if [[ ! "$endpoint" =~ ^https://([a-z]+)-s3\.storage\.bunnycdn\.com$ ]]; then
+            echo "BUNNY_STORAGE_ENDPOINT is not a supported Bunny S3 endpoint: ${endpoint}" >&2
+            exit 1
+          fi
+          region="${BASH_REMATCH[1]}"
+
+          export AWS_ACCESS_KEY_ID="${BUNNY_STORAGE_ZONE}"
+          export AWS_SECRET_ACCESS_KEY="${BUNNY_STORAGE_PASSWORD}"
+          export AWS_DEFAULT_REGION="${region}"
+          export AWS_REGION="${region}"
+          export AWS_EC2_METADATA_DISABLED=true
+
+          aws s3 sync "${{ inputs.source-dir }}/" \
+            "s3://${BUNNY_STORAGE_ZONE}/${{ inputs.prefix }}/" \
+            --endpoint-url "${endpoint}" \
+            --no-progress \
+            --only-show-errors
+
+      - name: Purge Bunny CDN cache
+        env:
+          BUNNY_PULL_ZONE_ID: ${{ vars.BUNNY_PULL_ZONE_ID }}
+          BUNNY_API_KEY: ${{ secrets.BUNNY_API_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "${BUNNY_PULL_ZONE_ID:-}" ] || [ -z "${BUNNY_API_KEY:-}" ]; then
+            echo "BUNNY_PULL_ZONE_ID/BUNNY_API_KEY are not configured; skipping CDN purge."
+            exit 0
+          fi
+          curl --fail --silent --show-error --request POST \
+            --header "AccessKey: ${BUNNY_API_KEY}" \
+            "https://api.bunny.net/pullzone/${BUNNY_PULL_ZONE_ID}/purgeCache"
+
+      - name: Publish deployment summary
+        run: |
+          echo "Published: ${{ inputs.source-dir }}/ -> /${{ inputs.prefix }}/"
+          echo "Bunny endpoint: ${BUNNY_STORAGE_ENDPOINT}"
+          echo "Commit: ${GITHUB_SHA}"
