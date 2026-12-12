@@ -1,0 +1,85 @@
+name: Sync agents standard
+
+# Verteilt den Doomsday-Standardblock (docs/agents-standard.md) als Pull Request
+# in die AGENTS.md aller Repos der Organisation. Es wird nie direkt auf den
+# Default-Branch geschrieben und nie gemergt.
+#
+# Voraussetzung: Secret ORG_SYNC_TOKEN (Token mit Schreibrechten auf Contents
+# und Pull Requests der Ziel-Repos). Ohne Token läuft nur der Trockenlauf.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Nur anzeigen, was geändert würde (keine Branches, keine PRs)
+        type: boolean
+        default: true
+      repos:
+        description: Optional, kommagetrennte Repo-Namen. Leer = alle.
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ secrets.ORG_SYNC_TOKEN || github.token }}
+      DRY_RUN: ${{ inputs.dry_run }}
+      ONLY_REPOS: ${{ inputs.repos }}
+      BRANCH: chore/agents-standard
+    steps:
+      - name: Check out standard
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Sync AGENTS.md
+        shell: bash
+        run: |
+          set -uo pipefail
+          if [ "$DRY_RUN" != "true" ] && [ -z "${{ secrets.ORG_SYNC_TOKEN }}" ]; then
+            echo "ORG_SYNC_TOKEN fehlt: nur Trockenlauf möglich." >&2
+            exit 1
+          fi
+          std="$GITHUB_WORKSPACE"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if [ -n "$ONLY_REPOS" ]; then
+            repos="$(tr ',' '\n' <<< "$ONLY_REPOS" | sed 's/^ *//;s/ *$//' | grep -v '^$')"
+          else
+            repos="$(gh repo list "$GITHUB_REPOSITORY_OWNER" --limit 200 --no-archived --source --json name --jq '.[].name')"
+          fi
+
+          changed=0; skipped=0; failed=0
+          work="$(mktemp -d)"
+          for repo in $repos; do
+            dir="$work/$repo"
+            if ! gh repo clone "$GITHUB_REPOSITORY_OWNER/$repo" "$dir" -- --quiet --depth 1 2>/dev/null; then
+              echo "[$repo] Klonen fehlgeschlagen, übersprungen."; failed=$((failed+1)); continue
+            fi
+            result="$(python3 "$std/tools/sync_agents_md.py" "$dir/AGENTS.md" "$std/docs/agents-standard.md")"
+            if [ "$result" = "unchanged" ]; then
+              echo "[$repo] aktuell."; skipped=$((skipped+1)); continue
+            fi
+            if [ "$DRY_RUN" = "true" ]; then
+              echo "[$repo] würde geändert (Trockenlauf)."; changed=$((changed+1)); continue
+            fi
+            if [ -n "$(gh pr list -R "$GITHUB_REPOSITORY_OWNER/$repo" --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+              echo "[$repo] PR existiert schon, übersprungen."; skipped=$((skipped+1)); continue
+            fi
+            (
+              cd "$dir" || exit 1
+              git checkout -q -B "$BRANCH"
+              git add AGENTS.md
+              git commit -q -m "AGENTS.md: Doomsday-Standardblock aktualisieren"
+              git push -q -f origin "$BRANCH"
+              gh pr create --title "AGENTS.md: Doomsday-Standardblock" \
+                --body "Automatisch aus doomsdayradio/.github (docs/agents-standard.md). Ändert nur den Block zwischen den Markern am Dateianfang. Nicht automatisch gemergt." \
+                --head "$BRANCH"
+            ) && changed=$((changed+1)) || { echo "[$repo] PR fehlgeschlagen."; failed=$((failed+1)); }
+          done
+          echo "geändert/neu: $changed, aktuell/übersprungen: $skipped, Fehler: $failed"
+          [ "$failed" -eq 0 ]
