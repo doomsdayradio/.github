@@ -1,0 +1,57 @@
+# Schreibregeln für Doomsday-Radio-Texte
+
+Gilt für alle Texte, die in diesem Projekt entstehen: Moderationen, Nachrichten, Werbung, Lore, Dialoge, Prompts für Figuren. Pflicht für alle Services und Agenten.
+
+Figuren reden wie Leute, konkret und ein bisschen unfertig. Sie reden nicht wie ein Slogan.
+
+## Verboten
+
+### 1. Dreierform als Pointe
+Drei Glieder mit Steigerung oder Schlussgag.
+
+- Nein: „Wasser steht bei zwei Batterien, Mut bei gar nichts, den gibt's heute gratis.“
+- Nein: „Schnell, laut und gnadenlos.“
+- Besser: Eine Sache nennen, konkret. „Wasser kostet heute zwei Batterien, gestern war's eine.“
+
+Drei Dinge dürfen vorkommen, wenn es wirklich drei Dinge sind (eine Einkaufsliste). Verboten ist die Rhythmus-Pointe.
+
+### 2. „Nicht X, sondern Y“
+Die Kontrastformel, die etwas erst verneint und dann richtigstellt, in allen Varianten: „Das ist kein X, das ist Y“, „weniger X als Y“, „nicht nur X, sondern auch Y“.
+
+- Nein: „Das ist keine Warnung, das ist ein Versprechen.“
+- Besser: Direkt sagen, was es ist.
+
+### 3. Aphorismen und Schlusssprüche
+Sätze, die wie eine Lebensweisheit am Absatzende stehen.
+
+- Nein: „Am Ende zählt nur, wer noch zuhört.“
+
+### 4. Bekannte KI-Floskeln
+- „In einer Welt, in der …“
+- „Tauchen wir ein“, „lasst uns eintauchen“
+- „ein Zeugnis von“, „ein Tanz aus“, „ein Geflecht aus“
+- „Flüstern des Windes“, „Schatten der Vergangenheit“, „leises Summen“
+- „Und genau das macht …“, „Doch das ist noch nicht alles“
+- „Es ist nicht nur …, es ist …“
+- Rhetorische Frage direkt vor der Antwort („Und was bedeutet das? Dass …“)
+- Zusammenfassender Schlusssatz, der den Absatz noch einmal erklärt
+
+### 5. Gestapelte Adjektive und Bilder
+Ein Bild reicht. Drei Metaphern in einem Satz sind keines.
+
+## Stattdessen
+
+- **Konkretes Ding statt Stimmung.** Eine Matratze, die riecht, schlägt „bedrückende Leere“.
+- **Kurze, einfache Sätze.** Wer redet, hat nicht alles geplant.
+- **Unfertiges ist erlaubt.** Abbrüche, Nachsätze, „frag nicht mich warum“.
+- **Ein Satz Pointe pro Absatz höchstens.** Meist keiner.
+- **Figuren klingen verschieden.** Wenn man den Sprecher nicht mehr erkennt, ist der Text zu glatt.
+
+## Vor dem Abgeben prüfen
+
+1. Steht irgendwo eine Dreierliste mit Schlusspointe?
+2. Steht irgendwo „nicht …, sondern …“ oder eine Variante?
+3. Endet ein Absatz mit einem Satz, der ihn zusammenfasst?
+4. Kommt eine Floskel aus Abschnitt 4 vor?
+
+Eine Antwort „ja“ heißt umschreiben.
