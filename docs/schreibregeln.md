@@ -1,10 +1,16 @@
 # Schreibregeln für Doomsday-Radio-Texte
 
-Gilt für alle Texte, die in diesem Projekt entstehen: Moderationen, Nachrichten, Werbung, Lore, Dialoge, Prompts für Figuren. Pflicht für alle Services und Agenten.
+Gilt für alle Texte, die in diesem Projekt entstehen. Pflicht für alle Services und Agenten. Es gibt zwei Bereiche.
 
-Figuren reden wie Leute, konkret und ein bisschen unfertig. Sie reden nicht wie ein Slogan.
+**Gesprochener, natürlicher Text** (Moderationen, Nachrichten, Lore, Dialoge, Prompts für Figuren): Alle Regeln unten gelten. Figuren reden wie Leute, konkret und ein bisschen unfertig. Sie reden nicht wie ein Slogan.
+
+**Gestaltete Form** (Werbespot, Slogan, Jingle, Songtext, Lyrik): Hier gelten die Abschnitte 4 und 5, nicht aber die Abschnitte 1 bis 3. Werbung ist eine Form von Lyrik. Wortwitz, Schlusssatz, Dreierform und Kontrastformel sind dort Handwerk und erwünscht. Derselbe Satz klingt in einer Rede verkopft und im Spot richtig.
+
+Die Grenze: Spricht eine Figur im Gespräch, gilt der erste Bereich, auch wenn sie dabei etwas anpreist. Läuft ein Spot, ein Jingle oder ein Songtext als eigenes Stück, gilt der zweite.
 
 ## Verboten
+
+Abschnitt 1 bis 3 gelten nur im ersten Bereich (gesprochener, natürlicher Text). Abschnitt 4 und 5 gelten überall.
 
 ### 1. Dreierform als Pointe
 Drei Glieder mit Steigerung oder Schlussgag.
@@ -49,9 +55,13 @@ Ein Bild reicht. Drei Metaphern in einem Satz sind keines.
 
 ## Vor dem Abgeben prüfen
 
+Bei gesprochenem, natürlichem Text:
+
 1. Steht irgendwo eine Dreierliste mit Schlusspointe?
 2. Steht irgendwo „nicht …, sondern …“ oder eine Variante?
 3. Endet ein Absatz mit einem Satz, der ihn zusammenfasst?
 4. Kommt eine Floskel aus Abschnitt 4 vor?
+
+Bei Werbespot, Slogan, Jingle und Songtext nur Frage 4 und Abschnitt 5.
 
 Eine Antwort „ja“ heißt umschreiben.
