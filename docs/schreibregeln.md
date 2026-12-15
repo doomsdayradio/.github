@@ -21,6 +21,8 @@ Drei Glieder mit Steigerung oder Schlussgag.
 
 Drei Dinge dürfen vorkommen, wenn es wirklich drei Dinge sind (eine Einkaufsliste). Verboten ist die Rhythmus-Pointe.
 
+Bei Beispielen genau eines nennen. „Themen aus Sport, Geschichte und anderen Feldern“ ist eine Rhythmus-Liste mit Platzhalter am Ende. „Ein Thema wie Fußball“ ist ein Beispiel.
+
 ### 2. „Nicht X, sondern Y“
 Die Kontrastformel, die etwas erst verneint und dann richtigstellt, in allen Varianten: „Das ist kein X, das ist Y“, „weniger X als Y“, „nicht nur X, sondern auch Y“.
 
@@ -41,9 +43,17 @@ Sätze, die wie eine Lebensweisheit am Absatzende stehen.
 - „Es ist nicht nur …, es ist …“
 - Rhetorische Frage direkt vor der Antwort („Und was bedeutet das? Dass …“)
 - Zusammenfassender Schlusssatz, der den Absatz noch einmal erklärt
+- „Genau da wird es interessant“, „Genau da liegt der Reiz“
+- „Das ist die Sorte X, bei der …“
 
 ### 5. Gestapelte Adjektive und Bilder
 Ein Bild reicht. Drei Metaphern in einem Satz sind keines.
+
+Ein Vergleich führt keine zweite Figur und keine Nebenhandlung ein. Er muss beim ersten Hören tragen.
+
+- Nein: „Ein Offbeat, der eine Fußnote aussehen lässt, als hätte sie Schulden bei einem Schläger.“
+- Nein: „Jede Zahl marschiert los, als hätte sie einen Haftbefehl dabei.“
+- Besser: Sagen, was der Offbeat tut. „Der Offbeat drückt, auch wenn der Text nur Fakten liest.“
 
 ## Stattdessen
 
@@ -61,6 +71,7 @@ Bei gesprochenem, natürlichem Text:
 2. Steht irgendwo „nicht …, sondern …“ oder eine Variante?
 3. Endet ein Absatz mit einem Satz, der ihn zusammenfasst?
 4. Kommt eine Floskel aus Abschnitt 4 vor?
+5. Führt ein Vergleich eine zweite Figur oder Handlung ein (Abschnitt 5)?
 
 Bei Werbespot, Slogan, Jingle und Songtext nur Frage 4 und Abschnitt 5.
 
